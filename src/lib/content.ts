@@ -7,8 +7,10 @@
  */
 import { categories } from "@/content/categories";
 import { feastDates, feasts } from "@/content/feasts";
+import { feastDetails } from "@/content/feast-details";
 import { monthThemes } from "@/content/month-themes";
 import type {
+  DetailBlock,
   Feast,
   FeastCategory,
   FeastDate,
@@ -82,6 +84,10 @@ export function getFeast(slug: string): Feast | undefined {
 
 export function getCategory(id: string): FeastCategory | undefined {
   return categories.find((c) => c.id === id);
+}
+
+export function getFeastDetails(slug: string, locale: Locale): DetailBlock[] | undefined {
+  return feastDetails[slug]?.[locale];
 }
 
 export function getDatesOf(slug: string): FeastDate[] {

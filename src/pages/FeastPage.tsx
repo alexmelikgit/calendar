@@ -5,14 +5,15 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { formatRange } from "@/i18n/format";
 import { monthPath } from "@/lib/calendar";
-import { getCategory, getDatesOf, getFeast } from "@/lib/content";
+import { getCategory, getDatesOf, getFeast, getFeastDetails } from "@/lib/content";
 
 export function FeastPage({ lang, slug }: { lang: string; slug: string }) {
   if (!isLocale(lang)) return <NotFound />;
   const feast = getFeast(slug);
-  if (!feast) return <NotFound />;
+  if (!feast || feast.long[lang].length === 0) return <NotFound />;
   const category = getCategory(feast.categoryId);
   const dates = getDatesOf(slug);
+  const details = getFeastDetails(slug, lang);
   const dict = getDictionary(lang);
   const color = category?.color ?? "#9e2333";
 
@@ -44,6 +45,16 @@ export function FeastPage({ lang, slug }: { lang: string; slug: string }) {
                 <p key={i}>{p}</p>
               ))}
             </div>
+
+            {details && (
+              <Link
+                to={`/${lang}/feasts/${slug}/more`}
+                className="mt-8 inline-block rounded-full px-5 py-2.5 text-sm font-medium text-white"
+                style={{ backgroundColor: color }}
+              >
+                {dict.fullArticle} →
+              </Link>
+            )}
           </div>
         </article>
 

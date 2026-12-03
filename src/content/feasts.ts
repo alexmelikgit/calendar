@@ -263,6 +263,34 @@ export const feasts: Feast[] = [
       ],
     },
   },
+  {
+    // from the document
+    slug: "navasard",
+    categoryId: "folk",
+    name: { hy: "Նավասարդ", en: "Navasard — Ancient Armenian New Year" },
+    short: {
+      hy: "Նավասարդը հին հայոց օրացուցային տարվա առաջին ամիսն էր և ամենասիրված ու հանդիսավոր համաժողովրդական տոներից մեկը։ Այն խորհրդանշում էր Նոր տարվա սկիզբը, բնության վերածնունդը, ամառային բերքի առատությունն ու ազգային համախմբումը",
+      en: "Navasard was the first month of the ancient Armenian calendar year and one of the best-loved, most solemn national feasts. It symbolised the start of the new year, the renewal of nature, the abundance of the summer harvest and national unity.",
+    },
+    long: {
+      hy: [
+        "Նավասարդը հին հայոց օրացուցային տարվա առաջին ամիսն էր և ամենասիրված ու հանդիսավոր համաժողովրդական տոներից մեկը։ Այն խորհրդանշում էր Նոր տարվա սկիզբը, բնության վերածնունդը, ամառային բերքի առատությունն ու ազգային համախմբումը",
+      ],
+      en: [
+        "Navasard was the first month of the ancient Armenian calendar year and one of the best-loved, most solemn national feasts. It symbolised the start of the new year, the renewal of nature, the abundance of the summer harvest and national unity.",
+      ],
+    },
+  },
+  // ── National holidays — Պետական տոներ (no feast page; name only) ──
+  { slug: "army-day", categoryId: "national", name: { hy: "Բանակի օր", en: "Army Day" }, short: { hy: "", en: "" }, long: { hy: [], en: [] } },
+  { slug: "womens-day", categoryId: "national", name: { hy: "Կանանց տոն", en: "Women's Day" }, short: { hy: "", en: "" }, long: { hy: [], en: [] } },
+  { slug: "genocide-remembrance", categoryId: "national", name: { hy: "Հայոց ցեղասպանության զոհերի հիշատակի օր", en: "Armenian Genocide Remembrance Day" }, short: { hy: "", en: "" }, long: { hy: [], en: [] } },
+  { slug: "labour-day", categoryId: "national", name: { hy: "Աշխատանքի օր", en: "Labour Day" }, short: { hy: "", en: "" }, long: { hy: [], en: [] } },
+  { slug: "victory-peace-day", categoryId: "national", name: { hy: "Հաղթանակի և խաղաղության տոն", en: "Victory and Peace Day" }, short: { hy: "", en: "" }, long: { hy: [], en: [] } },
+  { slug: "republic-day", categoryId: "national", name: { hy: "Հանրապետության տոն", en: "Republic Day" }, short: { hy: "", en: "" }, long: { hy: [], en: [] } },
+  { slug: "constitution-day", categoryId: "national", name: { hy: "Սահմանադրության օր", en: "Constitution Day" }, short: { hy: "", en: "" }, long: { hy: [], en: [] } },
+  { slug: "independence-day", categoryId: "national", name: { hy: "Անկախության տոն", en: "Independence Day" }, short: { hy: "", en: "" }, long: { hy: [], en: [] } },
+  { slug: "earthquake-remembrance", categoryId: "national", name: { hy: "Երկրաշարժի զոհերի հիշատակի օր", en: "Earthquake Victims Remembrance Day" }, short: { hy: "", en: "" }, long: { hy: [], en: [] } },
 ];
 
 export const feastDates: FeastDate[] = [
@@ -273,10 +301,34 @@ export const feastDates: FeastDate[] = [
   { feastSlug: "trndez", start: "2027-02-14", end: "2027-02-14" },
   { feastSlug: "palm-sunday", start: "2027-03-21", end: "2027-03-21" },
   { feastSlug: "easter", start: "2027-03-28", end: "2027-03-28", eveLiturgy: true },
+  { feastSlug: "kanach-kiraki", start: "2027-04-11", end: "2027-04-11" },
   { feastSlug: "ascension", start: "2027-05-06", end: "2027-05-06" },
   { feastSlug: "vardavar", start: "2027-07-04", end: "2027-07-04" },
+  { feastSlug: "navasard", start: "2027-08-11", end: "2027-08-11" },
   { feastSlug: "assumption", start: "2027-08-15", end: "2027-08-15" },
   { feastSlug: "holy-cross", start: "2027-09-12", end: "2027-09-12" },
-  // Green Sunday, Surb Karapet, Holy Translators, Nakhratogh and Amanor
-  // have no dates yet — add them here when the team has them.
+  { feastSlug: "translators", start: "2027-10-09", end: "2027-10-09" },
+  { feastSlug: "amanor", start: "2027-12-31", end: "2027-12-31" },
+  // Surb Karapet and Nakhratogh have no dates yet — add them here when the team has them.
 ];
+
+/** National holidays fall on the same day every year (month, day). */
+const nationalHolidays: [slug: string, month: number, day: number][] = [
+  ["army-day", 1, 28],
+  ["womens-day", 3, 8],
+  ["genocide-remembrance", 4, 24],
+  ["labour-day", 5, 1],
+  ["victory-peace-day", 5, 9],
+  ["republic-day", 5, 28],
+  ["constitution-day", 7, 5],
+  ["independence-day", 9, 21],
+  ["earthquake-remembrance", 12, 7],
+];
+
+// The date picker supports 1900–2200, so mark them in every one of those years.
+for (let year = 1900; year <= 2200; year++) {
+  for (const [feastSlug, month, day] of nationalHolidays) {
+    const date = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    feastDates.push({ feastSlug, start: date, end: date });
+  }
+}
