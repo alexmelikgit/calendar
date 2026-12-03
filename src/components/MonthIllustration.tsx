@@ -37,7 +37,8 @@ export function MonthIllustration({
       ) : (
         <img
           key={ill.file}
-          src={`/illustrations/${ill.file.replace(/\.png$/, ".webp")}`}
+          // The build turns PNG/JPG into WebP; `npm run dev` serves the original file.
+          src={`/illustrations/${import.meta.env.DEV ? ill.file : ill.file.replace(/\.(png|jpe?g)$/i, ".webp")}`}
           alt={ill.alt[locale]}
           fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover"
