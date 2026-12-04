@@ -1,0 +1,65 @@
+  From a581dd723e0b06d14a4325d62027179dfee038ba Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Dec 2026 21:03:00 +0000
+Subject: [PATCH] Show month illustrations in dev and support JPG files
+
+The page asked for .webp, which only exists after `npm run build`, so
+`npm run dev` always showed the placeholder. Dev now serves the original
+file; the build converts PNG and JPG to WebP. Months use .jpg except 07.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EPQDLD9NiUpZSk5MjRZoMV
+---
+ scripts/prepare-assets.mjs           | 4 ++--
+ src/components/MonthIllustration.tsx | 3 ++-
+ src/content/month-themes.ts          | 3 ++-
+ 3 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/scripts/prepare-assets.mjs b/scripts/prepare-assets.mjs
+index d2e6088..1174832 100644
+--- a/scripts/prepare-assets.mjs
++++ b/scripts/prepare-assets.mjs
+@@ -4,10 +4,10 @@ import sharp from "sharp";
+ 
+ const directory = "out/illustrations";
+ for (const file of await readdir(directory)) {
+-  if (!file.endsWith(".png")) continue;
++  if (!/\.(png|jpe?g)$/i.test(file)) continue;
+   const source = path.join(directory, file);
+   await sharp(source).resize({ width: 1600, withoutEnlargement: true })
+-    .webp({ quality: 85 }).toFile(source.replace(/\.png$/, ".webp"));
++    .webp({ quality: 85 }).toFile(source.replace(/\.(png|jpe?g)$/i, ".webp"));
+   await rm(source);
+ }
+ console.log("Prepared responsive WebP illustrations; originals remain in public/.");
+diff --git a/src/components/MonthIllustration.tsx b/src/components/MonthIllustration.tsx
+index fb1c25e..afb56cb 100644
+--- a/src/components/MonthIllustration.tsx
++++ b/src/components/MonthIllustration.tsx
+@@ -37,7 +37,8 @@ export function MonthIllustration({
+       ) : (
+         <img
+           key={ill.file}
+-          src={`/illustrations/${ill.file.replace(/\.png$/, ".webp")}`}
++          // The build turns PNG/JPG into WebP; `npm run dev` serves the original file.
++          src={`/illustrations/${import.meta.env.DEV ? ill.file : ill.file.replace(/\.(png|jpe?g)$/i, ".webp")}`}
+           alt={ill.alt[locale]}
+           fetchPriority="high"
+           className="absolute inset-0 h-full w-full object-cover"
+diff --git a/src/content/month-themes.ts b/src/content/month-themes.ts
+index 4436a67..5bf716b 100644
+--- a/src/content/month-themes.ts
++++ b/src/content/month-themes.ts
+@@ -151,7 +151,8 @@ export const monthThemes: MonthTheme[] = raw.map((m, i) => {
+     featuredFeast: m.featuredFeast,
+     accent: m.accent,
+     illustration: {
+-      file: `month-${n}.png`,
++      // Month 7 is still a PNG; every other month is a JPG.
++      file: n === "07" ? `month-${n}.png` : `month-${n}.jpg`,
+       focus: m.focus ?? "50% 35%",
+       alt: {
+         hy: `Ամսվա նկարազարդում՝ ${m.title.hy}`,
+-- 
+2.43.0
+

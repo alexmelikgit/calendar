@@ -151,7 +151,8 @@ export const monthThemes: MonthTheme[] = raw.map((m, i) => {
     featuredFeast: m.featuredFeast,
     accent: m.accent,
     illustration: {
-      file: `month-${n}.png`,
+      // Month 7 is still a PNG; every other month is a JPG.
+      file: n === "07" ? `month-${n}.png` : `month-${n}.jpg`,
       focus: m.focus ?? "50% 35%",
       alt: {
         hy: `Ամսվա նկարազարդում՝ ${m.title.hy}`,

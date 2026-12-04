@@ -3,6 +3,7 @@ import { Navigate, useLocation } from "react-router";
 import { isLocale } from "@/i18n/config";
 import { monthPath, todayInYerevan } from "@/lib/calendar";
 import { MonthPage } from "@/pages/MonthPage";
+import { FeastMorePage } from "@/pages/FeastMorePage";
 import { FeastPage } from "@/pages/FeastPage";
 import { NotFound } from "@/pages/NotFound";
 
@@ -20,6 +21,9 @@ export function App() {
   if (!isLocale(lang)) return <Navigate replace to={`/hy${pathname}${search}${hash}`} />;
   if (parts.length === 1) {
     return <Navigate replace to={`${monthPath(lang, todayInYerevan())}${search}${hash}`} />;
+  }
+  if (parts.length === 4 && section === "feasts" && parts[3] === "more") {
+    return <FeastMorePage lang={lang} slug={detail} />;
   }
   if (parts.length !== 3) return <NotFound />;
   if (section === "feasts") return <FeastPage lang={lang} slug={detail} />;
