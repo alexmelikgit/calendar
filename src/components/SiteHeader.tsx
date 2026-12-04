@@ -10,7 +10,6 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
         <span className="block font-serif text-lg font-semibold text-cream md:text-xl">
           {dict.siteTitle}
         </span>
-        <span className="block text-xs text-cream-muted">{dict.siteSubtitle}</span>
       </Link>
       <LanguageSwitcher current={locale} label={dict.language} />
     </header>

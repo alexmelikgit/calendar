@@ -13,11 +13,6 @@ export const categories: FeastCategory[] = [
     color: "#B0521C", // dried apricot
   },
   {
-    id: "saints",
-    name: { hy: "Սրբոց տոներ", en: "Saints' days" },
-    color: "#3B6680", // plate blue
-  },
-  {
     id: "fasts",
     name: { hy: "Պահքեր", en: "Fasts" },
     color: "#574388", // plum

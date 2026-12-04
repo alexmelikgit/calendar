@@ -4,7 +4,6 @@ import type { Locale } from "@/content/types";
 const dictionaries = {
   hy: {
     siteTitle: "Տոնացույց",
-    siteSubtitle: "Հայ Առաքելական Սուրբ Եկեղեցի",
     siteDescription: "Հայ Առաքելական Եկեղեցու տոները՝ ամիս առ ամիս։",
     months: [
       "Հունվար", "Փետրվար", "Մարտ", "Ապրիլ", "Մայիս", "Հունիս",
@@ -53,7 +52,6 @@ const dictionaries = {
   },
   en: {
     siteTitle: "Church Calendar",
-    siteSubtitle: "Armenian Apostolic Church",
     siteDescription: "Feasts of the Armenian Apostolic Church, month by month.",
     months: [
       "January", "February", "March", "April", "May", "June",

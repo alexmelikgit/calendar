@@ -25,6 +25,8 @@ export interface CalendarEvent {
   slug: string;
   name: string;
   short: string;
+  /** False for days that only have a name (no feast page to open). */
+  hasPage: boolean;
   start: ISODate;
   end: ISODate;
   eveLiturgy: boolean;
@@ -50,6 +52,7 @@ function toEvent(d: FeastDate, locale: Locale): CalendarEvent | null {
     slug: f.slug,
     name: f.name[locale],
     short: f.short[locale],
+    hasPage: f.long[locale].length > 0,
     start: d.start,
     end: d.end,
     eveLiturgy: !!d.eveLiturgy,

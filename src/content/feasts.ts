@@ -1,5 +1,14 @@
 import type { Feast, FeastDate } from "./types";
 
+/** A day or period that only has a name (no feast page). */
+const plain = (slug: string, categoryId: string, hy: string, en: string, shortHy = ""): Feast => ({
+  slug,
+  categoryId,
+  name: { hy, en },
+  short: { hy: shortHy, en: "" },
+  long: { hy: [], en: [] },
+});
+
 export const feasts: Feast[] = [
   // ── Great (Tabernacle) feasts — Տաղավար տոներ ────────────────
   {
@@ -158,7 +167,7 @@ export const feasts: Feast[] = [
   // ── Saints' days — Սրբոց տոներ ───────────────────────────────
   {
     slug: "saint-sarkis",
-    categoryId: "saints",
+    categoryId: "folk",
     name: { hy: "Սուրբ Սարգիս Զորավար", en: "Saint Sarkis the Warrior" },
     short: {
       hy: "Սուրբ Սարգիս զորավարի և նրա որդու՝ Մարտիրոսի հիշատակի օրը։",
@@ -172,7 +181,7 @@ export const feasts: Feast[] = [
   {
     // from the document
     slug: "surb-karapet",
-    categoryId: "saints",
+    categoryId: "folk",
     name: { hy: "Սուրբ Կարապետի ուխտ", en: "Pilgrimage to Surb Karapet" },
     short: {
       hy: "Մշո Սուրբ Կարապետի վանքը հայ ժողովրդի ամենանվիրական ուխտավայրերից էր։",
@@ -190,7 +199,7 @@ export const feasts: Feast[] = [
   {
     // from the document
     slug: "translators",
-    categoryId: "saints",
+    categoryId: "folk",
     name: { hy: "Թարգմանչաց տոն", en: "Feast of the Holy Translators" },
     short: {
       hy: "Ազգային-եկեղեցական տոն՝ նվիրված Սուրբ Մեսրոպ Մաշտոցին, Սուրբ Սահակ Պարթևին և հայ թարգմանիչներին։",
@@ -281,6 +290,33 @@ export const feasts: Feast[] = [
       ],
     },
   },
+  // ── Feasts of the Lord and of the Mother of God — Տերունական տոներ (name only) ──
+  plain("naming-of-christ", "lord", "Քրիստոսի Անվանակոչություն", "Naming of Christ"),
+  plain("annunciation", "lord", "Սուրբ Աստվածածնի Ավետում", "Annunciation of the Holy Mother of God"),
+  plain("nativity-of-mary", "lord", "Սուրբ Աստվածածնի Ծնունդ", "Nativity of the Holy Mother of God"),
+  plain("presentation-of-mary", "lord", "Սուրբ Աստվածածնի Տաճարին ընծայում", "Presentation of the Holy Mother of God"),
+  plain("conception-of-mary", "lord", "Սուրբ Աստվածածնի Հղություն (Սուրբ Աննայից)", "Conception of the Holy Mother of God (by Saint Anne)"),
+  plain("great-thursday", "lord", "Ավագ Հինգշաբթի (Վերջին ընթրիք և Ոտնլվա)", "Maundy Thursday (Last Supper and Washing of the Feet)"),
+  plain("great-friday", "lord", "Ավագ Ուրբաթ (Խաչելություն և Թաղում)", "Good Friday (Crucifixion and Burial)"),
+  plain("pentecost", "lord", "Հոգեգալուստ (Պենտեկոստե)", "Pentecost"),
+  // ── Fasts — Պահքեր (name only) ──
+  plain("great-lent", "fasts", "Մեծ Պահք", "Great Lent"),
+  plain("christmas-fast", "fasts", "Սուրբ Ծննդյան պահք", "Christmas fast", "Ավարտվում է հունվարի 5-ի երեկոյան՝ Ճրագալույցով"),
+  plain("aratsavorats-fast", "fasts", "Առաջավորաց պահք", "Aratsavorats fast", "Հաջորդում է Սուրբ Սարգսի տոնը (հունվարի 23)"),
+  plain("eliakan-fast", "fasts", "Եղիական պահք", "Elijah fast", "Հոգեգալստյանը հաջորդող շաբաթը"),
+  plain("gregory-fast", "fasts", "Սուրբ Գրիգոր Լուսավորչի պահք", "Fast of Saint Gregory the Illuminator", "Նախորդում է Լուսավորչի Նշխարների գյուտի տոնին"),
+  plain("vardavar-fast", "fasts", "Վարդավառի պահք", "Vardavar fast", "Նախորդում է Պայծառակերպության տոնին"),
+  plain("assumption-fast", "fasts", "Վերափոխման (Աստվածածնի) պահք", "Assumption fast", "Նախորդում է Խաղողօրհնեքին"),
+  plain("holy-cross-fast", "fasts", "Խաչվերացի պահք", "Holy Cross fast", "Նախորդում է Խաչվերացի տոնին"),
+  plain("varaga-cross-fast", "fasts", "Վարագա Սուրբ Խաչի պահք", "Fast of the Holy Cross of Varak", "Նախորդում է Վարագա Սուրբ Խաչի տոնին"),
+  plain("hisnakats-fast", "fasts", "Հիսնակաց պահք", "Hisnakats fast", "Սուրբ Ծննդից 50 օր առաջ սկսվող շաբաթապահք"),
+  plain("hakob-fast", "fasts", "Սուրբ Հակոբի պահք", "Fast of Saint Hakob", "Նախորդում է Սուրբ Հակոբ Մծբնա հայրապետի տոնին"),
+  // ── Remembrance days — Մեռելոց (name only) ──
+  plain("memorial-christmas", "memorial", "Մեռելոց", "Remembrance of the dead", "Սուրբ Ծննդյան և Աստվածահայտնության տոնի հաջորդ օրը"),
+  plain("memorial-easter", "memorial", "Մեռելոց", "Remembrance of the dead", "Սուրբ Հարության (Զատիկ) տոնի հաջորդ օրը"),
+  plain("memorial-vardavar", "memorial", "Մեռելոց", "Remembrance of the dead", "Վարդավառի (Պայծառակերպություն) տոնի հաջորդ օրը"),
+  plain("memorial-assumption", "memorial", "Մեռելոց", "Remembrance of the dead", "Սուրբ Աստվածածնի Վերափոխման (խաղողօրհնեք) տոնի հաջորդ օրը"),
+  plain("memorial-holy-cross", "memorial", "Մեռելոց", "Remembrance of the dead", "Խաչվերացի տոնի հաջորդ օրը"),
   // ── National holidays — Պետական տոներ (no feast page; name only) ──
   { slug: "army-day", categoryId: "national", name: { hy: "Բանակի օր", en: "Army Day" }, short: { hy: "", en: "" }, long: { hy: [], en: [] } },
   { slug: "womens-day", categoryId: "national", name: { hy: "Կանանց տոն", en: "Women's Day" }, short: { hy: "", en: "" }, long: { hy: [], en: [] } },
@@ -309,6 +345,32 @@ export const feastDates: FeastDate[] = [
   { feastSlug: "holy-cross", start: "2027-09-12", end: "2027-09-12" },
   { feastSlug: "translators", start: "2027-10-09", end: "2027-10-09" },
   { feastSlug: "amanor", start: "2027-12-31", end: "2027-12-31" },
+  // Lord / Mother of God feasts, fasts and remembrance days (2027)
+  { feastSlug: "naming-of-christ", start: "2027-01-13", end: "2027-01-13" },
+  { feastSlug: "annunciation", start: "2027-04-07", end: "2027-04-07" },
+  { feastSlug: "nativity-of-mary", start: "2027-09-08", end: "2027-09-08" },
+  { feastSlug: "presentation-of-mary", start: "2027-11-21", end: "2027-11-21" },
+  { feastSlug: "conception-of-mary", start: "2027-12-09", end: "2027-12-09" },
+  { feastSlug: "great-thursday", start: "2027-03-25", end: "2027-03-25" },
+  { feastSlug: "great-friday", start: "2027-03-26", end: "2027-03-26" },
+  { feastSlug: "pentecost", start: "2027-05-16", end: "2027-05-16" },
+  { feastSlug: "great-lent", start: "2027-02-08", end: "2027-03-27" },
+  { feastSlug: "christmas-fast", start: "2026-12-30", end: "2027-01-05" },
+  { feastSlug: "christmas-fast", start: "2027-12-30", end: "2028-01-05" },
+  { feastSlug: "aratsavorats-fast", start: "2027-01-18", end: "2027-01-22" },
+  { feastSlug: "eliakan-fast", start: "2027-05-17", end: "2027-05-21" },
+  { feastSlug: "gregory-fast", start: "2027-06-07", end: "2027-06-11" },
+  { feastSlug: "vardavar-fast", start: "2027-06-28", end: "2027-07-02" },
+  { feastSlug: "assumption-fast", start: "2027-08-09", end: "2027-08-13" },
+  { feastSlug: "holy-cross-fast", start: "2027-09-06", end: "2027-09-10" },
+  { feastSlug: "varaga-cross-fast", start: "2027-09-20", end: "2027-09-24" },
+  { feastSlug: "hisnakats-fast", start: "2027-11-15", end: "2027-11-19" },
+  { feastSlug: "hakob-fast", start: "2027-12-06", end: "2027-12-10" },
+  { feastSlug: "memorial-christmas", start: "2027-01-07", end: "2027-01-07" },
+  { feastSlug: "memorial-easter", start: "2027-03-29", end: "2027-03-29" },
+  { feastSlug: "memorial-vardavar", start: "2027-07-05", end: "2027-07-05" },
+  { feastSlug: "memorial-assumption", start: "2027-08-16", end: "2027-08-16" },
+  { feastSlug: "memorial-holy-cross", start: "2027-09-13", end: "2027-09-13" },
   // Surb Karapet and Nakhratogh have no dates yet — add them here when the team has them.
 ];
 
