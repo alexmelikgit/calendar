@@ -51,7 +51,7 @@ export function FeastList({ events, locale, dict }: Props) {
             );
             return (
               <li key={e.id}>
-                {e.category.id === "national" ? (
+                {!e.hasPage ? (
                   <div className={cls}>{inner}</div>
                 ) : (
                   <Link

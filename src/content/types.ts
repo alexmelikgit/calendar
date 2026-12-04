@@ -15,7 +15,7 @@ export type Localized = Record<Locale, string>;
 export type ISODate = string;
 
 /**
- * A type of church day, e.g. the five Tabernacle feasts, saints' days, fasts.
+ * A type of church day, e.g. the five Tabernacle feasts, folk feasts, fasts.
  * Each category has a color used for dots, bars and filter chips.
  */
 export interface FeastCategory {

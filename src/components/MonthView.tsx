@@ -157,8 +157,8 @@ export function MonthView(props: MonthViewProps) {
       <div className="order-2 lg:order-none lg:col-start-1 lg:row-start-3">{props.themeText}</div>
 
       {/* Toolbar: month name, feast-type chips, navigation */}
-      <div className="order-3 flex flex-wrap items-center gap-x-2 gap-y-4 px-4 pt-3 md:px-0 lg:order-none lg:col-span-2 lg:row-start-1 lg:flex-nowrap lg:gap-x-6 lg:pt-0">
-        <h2 className="mr-auto lg:mr-0" aria-live="polite">
+      <div className="order-3 flex flex-wrap items-center gap-x-2 gap-y-4 px-4 pt-3 md:px-0 lg:order-none lg:col-span-2 lg:row-start-1 lg:pt-0">
+        <h2 className="mr-auto" aria-live="polite">
           <button
             type="button"
             onClick={() => setPickerOpen(true)}
@@ -170,7 +170,7 @@ export function MonthView(props: MonthViewProps) {
             <ChevronDown className="size-5 text-cream-muted transition-colors group-hover:text-cream" />
           </button>
         </h2>
-        <div className="flex items-center gap-2 lg:order-3">
+        <div className="flex items-center gap-2">
           {today && (
             <button
               type="button"
@@ -188,7 +188,7 @@ export function MonthView(props: MonthViewProps) {
             <ChevronRight />
           </Link>
         </div>
-        <div className="w-full lg:order-2 lg:w-auto lg:min-w-0 lg:flex-1">
+        <div className="w-full">
           <CategoryFilter
             categories={categories}
             hidden={hidden}

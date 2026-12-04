@@ -80,7 +80,7 @@ export function DaySheet({ date, events, locale, dict, onClose }: Props) {
                   )}
                   {e.short && <p className="mt-2 text-[15px] leading-relaxed">{e.short}</p>}
                   <EventNotes event={e} dict={dict} />
-                  {e.category.id !== "national" && (
+                  {e.hasPage && (
                     <Link
                       to={`/${locale}/feasts/${e.slug}`}
                       className="mt-3 inline-block text-sm font-medium text-[var(--accent)] underline-offset-4 hover:underline"

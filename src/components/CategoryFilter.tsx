@@ -17,9 +17,9 @@ export function CategoryFilter({ categories, hidden, onToggle, onShowAll, label,
     <div
       role="group"
       aria-label={label}
-      className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:overflow-visible md:px-0"
+      className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0"
     >
-      <div className="flex w-max gap-2 pb-1 md:w-auto md:flex-wrap">
+      <div className="flex w-max gap-2 pb-1">
         <button
           type="button"
           onClick={onShowAll}
