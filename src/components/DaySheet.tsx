@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import type { Locale } from "@/content/types";
 import type { Dictionary } from "@/i18n/dictionary";
 import { formatDay, formatRange, weekdayName } from "@/i18n/format";
-import type { CalendarEvent } from "@/lib/content";
+import { groupEvents, type CalendarEvent } from "@/lib/content";
 import { Close, Moon } from "./Icons";
 
 interface Props {
@@ -65,24 +65,29 @@ export function DaySheet({ date, events, locale, dict, onClose }: Props) {
             <p className="mt-4 text-muted">{dict.noFeastsThisDay}</p>
           ) : (
             <ul className="mt-4 flex flex-col gap-3">
-              {events.map((e) => (
+              {groupEvents(events).map(({ event: e, categories }) => (
                 <li
                   key={e.id}
                   className="rounded-xl border border-line border-l-4 p-4"
                   style={{ borderLeftColor: e.category.color }}
                 >
-                  <p className="text-xs font-medium" style={{ color: e.category.color }}>
-                    {e.category.name}
+                  <p className="text-xs font-medium">
+                    {categories.map((c, i) => (
+                      <span key={c.id} style={{ color: c.color }}>
+                        {i > 0 && <span className="text-muted"> · </span>}
+                        {c.name}
+                      </span>
+                    ))}
                   </p>
                   <h3 className="mt-0.5 font-serif text-lg font-semibold leading-snug">{e.name}</h3>
                   {e.start !== e.end && (
                     <p className="text-sm text-muted">{formatRange(e.start, e.end, locale, dict)}</p>
                   )}
-                  {e.short && <p className="mt-2 text-[15px] leading-relaxed">{e.short}</p>}
+                  {e.short && categories.length === 1 && <p className="mt-2 text-[15px] leading-relaxed">{e.short}</p>}
                   <EventNotes event={e} dict={dict} />
                   {e.hasPage && (
                     <Link
-                      to={`/${locale}/feasts/${e.slug}`}
+                      to={`/${locale}/feasts/${e.pageSlug}`}
                       className="mt-3 inline-block text-sm font-medium text-[var(--accent)] underline-offset-4 hover:underline"
                     >
                       {dict.readMore} →

@@ -1,8 +1,16 @@
 import type { Feast, FeastDate } from "./types";
 
 /** A day or period that only has a name (no feast page). */
-const plain = (slug: string, categoryId: string, hy: string, en: string, shortHy = ""): Feast => ({
+const plain = (
+  slug: string,
+  categoryId: string,
+  hy: string,
+  en: string,
+  shortHy = "",
+  pageOf?: string,
+): Feast => ({
   slug,
+  pageOf,
   categoryId,
   name: { hy, en },
   short: { hy: shortHy, en: "" },
@@ -299,6 +307,17 @@ export const feasts: Feast[] = [
   plain("great-thursday", "lord", "Ավագ Հինգշաբթի (Վերջին ընթրիք և Ոտնլվա)", "Maundy Thursday (Last Supper and Washing of the Feet)"),
   plain("great-friday", "lord", "Ավագ Ուրբաթ (Խաչելություն և Թաղում)", "Good Friday (Crucifixion and Burial)"),
   plain("pentecost", "lord", "Հոգեգալուստ (Պենտեկոստե)", "Pentecost"),
+  // ── Folk traditions — Ժողովրդական տոներ: the team's folk list (name only) ──
+  plain("folk-christmas", "folk", "Սուրբ Ծնունդ և Աստվածահայտնություն", "Christmas and Theophany", "", "christmas"),
+  plain("folk-barekendan", "folk", "Բուն Բարեկենդան", "Barekendan", "", "barekendan"),
+  plain("folk-trndez", "folk", "Տյառնընդառաջ (Տրնդեզ)", "Trndez", "", "trndez"),
+  plain("folk-palm-sunday", "folk", "Ծաղկազարդ", "Palm Sunday", "", "palm-sunday"),
+  plain("folk-spring-equinox", "folk", "Գարնանային գիշերահավասար (Արեգ ամսվա սկիզբ)", "Spring equinox (start of the month of Areg)"),
+  plain("folk-easter", "folk", "Սուրբ Զատիկ (Սուրբ Հարություն)", "Easter (Holy Resurrection)", "", "easter"),
+  plain("folk-ascension", "folk", "Համբարձման տոն (Ջանգյուլում)", "Ascension (Janguyl)", "", "ascension"),
+  plain("folk-vardavar", "folk", "Վարդավառ (Քրիստոսի Պայծառակերպություն)", "Vardavar (Transfiguration of Christ)", "", "vardavar"),
+  plain("folk-assumption", "folk", "Խաղողօրհնեք (Ս. Աստվածածնի Վերափոխում)", "Blessing of the Grapes (Assumption of the Holy Mother of God)", "", "assumption"),
+  plain("folk-holy-cross", "folk", "Խաչվերաց", "Exaltation of the Holy Cross", "", "holy-cross"),
   // ── Fasts — Պահքեր (name only) ──
   plain("great-lent", "fasts", "Մեծ Պահք", "Great Lent"),
   plain("christmas-fast", "fasts", "Սուրբ Ծննդյան պահք", "Christmas fast", "Ավարտվում է հունվարի 5-ի երեկոյան՝ Ճրագալույցով"),
@@ -318,6 +337,7 @@ export const feasts: Feast[] = [
   plain("memorial-assumption", "memorial", "Մեռելոց", "Remembrance of the dead", "Սուրբ Աստվածածնի Վերափոխման (խաղողօրհնեք) տոնի հաջորդ օրը"),
   plain("memorial-holy-cross", "memorial", "Մեռելոց", "Remembrance of the dead", "Խաչվերացի տոնի հաջորդ օրը"),
   // ── National holidays — Պետական տոներ (no feast page; name only) ──
+  { slug: "new-years-day", categoryId: "national", name: { hy: "Ամանոր", en: "New Year's Day" }, short: { hy: "", en: "" }, long: { hy: [], en: [] } },
   { slug: "army-day", categoryId: "national", name: { hy: "Բանակի օր", en: "Army Day" }, short: { hy: "", en: "" }, long: { hy: [], en: [] } },
   { slug: "womens-day", categoryId: "national", name: { hy: "Կանանց տոն", en: "Women's Day" }, short: { hy: "", en: "" }, long: { hy: [], en: [] } },
   { slug: "genocide-remembrance", categoryId: "national", name: { hy: "Հայոց ցեղասպանության զոհերի հիշատակի օր", en: "Armenian Genocide Remembrance Day" }, short: { hy: "", en: "" }, long: { hy: [], en: [] } },
@@ -344,7 +364,19 @@ export const feastDates: FeastDate[] = [
   { feastSlug: "assumption", start: "2027-08-15", end: "2027-08-15" },
   { feastSlug: "holy-cross", start: "2027-09-12", end: "2027-09-12" },
   { feastSlug: "translators", start: "2027-10-09", end: "2027-10-09" },
+  { feastSlug: "amanor", start: "2026-12-31", end: "2026-12-31" },
   { feastSlug: "amanor", start: "2027-12-31", end: "2027-12-31" },
+  // Folk traditions (2027)
+  { feastSlug: "folk-christmas", start: "2027-01-06", end: "2027-01-06" },
+  { feastSlug: "folk-barekendan", start: "2027-02-07", end: "2027-02-07" },
+  { feastSlug: "folk-trndez", start: "2027-02-13", end: "2027-02-14" },
+  { feastSlug: "folk-palm-sunday", start: "2027-03-21", end: "2027-03-21" },
+  { feastSlug: "folk-spring-equinox", start: "2027-03-21", end: "2027-03-21" },
+  { feastSlug: "folk-easter", start: "2027-03-28", end: "2027-03-28" },
+  { feastSlug: "folk-ascension", start: "2027-05-06", end: "2027-05-06" },
+  { feastSlug: "folk-vardavar", start: "2027-07-04", end: "2027-07-04" },
+  { feastSlug: "folk-assumption", start: "2027-08-15", end: "2027-08-15" },
+  { feastSlug: "folk-holy-cross", start: "2027-09-12", end: "2027-09-12" },
   // Lord / Mother of God feasts, fasts and remembrance days (2027)
   { feastSlug: "naming-of-christ", start: "2027-01-13", end: "2027-01-13" },
   { feastSlug: "annunciation", start: "2027-04-07", end: "2027-04-07" },
@@ -376,6 +408,7 @@ export const feastDates: FeastDate[] = [
 
 /** National holidays fall on the same day every year (month, day). */
 const nationalHolidays: [slug: string, month: number, day: number][] = [
+  ["new-years-day", 1, 1],
   ["army-day", 1, 28],
   ["womens-day", 3, 8],
   ["genocide-remembrance", 4, 24],

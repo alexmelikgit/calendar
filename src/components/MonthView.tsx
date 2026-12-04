@@ -14,6 +14,7 @@ import { ChevronDown, ChevronLeft, ChevronRight } from "./Icons";
 import { MonthGrid } from "./MonthGrid";
 import { CategoryFilter } from "./CategoryFilter";
 import { MonthPicker } from "./MonthPicker";
+import { serializeHidden } from "@/lib/filter";
 
 export interface MonthViewProps {
   locale: Locale;
@@ -25,7 +26,7 @@ export interface MonthViewProps {
   monthStart: string;
   monthEnd: string;
   categories: LocalizedCategory[];
-  /** Category ids hidden by the filter, read from "?hide=…" in the URL. */
+  /** Category ids hidden by the filter ("?hide=…" in the URL; folk feasts only by default). */
   initialHidden: string[];
   /** A date to highlight on arrival ("?day=YYYY-MM-DD"), e.g. from "Go to date". */
   focusDay: string | null;
@@ -58,7 +59,8 @@ export function MonthView(props: MonthViewProps) {
   const saveFilter = (next: Set<string>) => {
     setHidden(next);
     const url = new URL(window.location.href);
-    if (next.size) url.searchParams.set("hide", [...next].join(","));
+    const value = serializeHidden(next, categories);
+    if (value) url.searchParams.set("hide", value);
     else url.searchParams.delete("hide");
     navigate(url.pathname + url.search + url.hash, { replace: true });
   };
@@ -66,7 +68,8 @@ export function MonthView(props: MonthViewProps) {
   /** Link to a month, keeping the filter; `day` highlights a date there. */
   const hrefFor = (target: YearMonth, day?: string) => {
     const params = new URLSearchParams();
-    if (hidden.size) params.set("hide", [...hidden].join(","));
+    const hideValue = serializeHidden(hidden, categories);
+    if (hideValue) params.set("hide", hideValue);
     if (day) params.set("day", day);
     const qs = params.toString().replace(/%2C/g, ",");
     return monthPath(locale, target) + (qs ? `?${qs}` : "");
