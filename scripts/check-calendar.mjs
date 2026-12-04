@@ -23,9 +23,14 @@ try {
   assert.match(render("/en/feasts/christmas"), /Holy Nativity and Theophany/);
   assert.match(render("/en/2027/13"), /Page not found/);
   assert.match(render("/en/feasts/missing"), /Page not found/);
-  const filtered = render("/en/2027/01?hide=tabernacle&day=2027-01-06");
+  const filtered = render("/en/2027/01?hide=tabernacle,folk&day=2027-01-06");
   assert.equal((filtered.match(/href="\/en\/feasts\/christmas"/g) ?? []).length, 1);
-  assert.ok((en.match(/href="\/en\/feasts\/christmas"/g) ?? []).length > 1);
-  assert.match(filtered, /\/hy\/2027\/01\?hide=tabernacle&amp;day=2027-01-06/);
+  assert.ok((render("/en/2027/01?hide=none").match(/href="\/en\/feasts\/christmas"/g) ?? []).length > 1);
+  assert.match(filtered, /\/hy\/2027\/01\?hide=tabernacle(,|%2C)folk&amp;day=2027-01-06/);
+  // Only the folk feasts are shown when the page opens; the chips switch the rest on.
+  const may = render("/en/2027/05");
+  assert.doesNotMatch(may, /Labour Day/);
+  assert.match(render("/en/2027/05?hide=none"), /Labour Day/);
+  assert.match(render("/en/2027/01"), /Christmas/);
   console.log("Calendar checks passed: HY/EN, boundary years, leap day, feast routes, invalid URLs, filters and language query preservation.");
 } finally { await server.close(); }

@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import type { Locale } from "@/content/types";
 import type { Dictionary } from "@/i18n/dictionary";
 import { formatRange } from "@/i18n/format";
-import type { CalendarEvent } from "@/lib/content";
+import { groupEvents, type CalendarEvent } from "@/lib/content";
 import { EventNotes } from "./DaySheet";
 
 interface Props {
@@ -23,7 +23,7 @@ export function FeastList({ events, locale, dict }: Props) {
         <p className="mt-3 text-cream-muted">{dict.noFeastsThisMonth}</p>
       ) : (
         <ul className="mt-3 flex flex-col gap-2">
-          {events.map((e) => {
+          {groupEvents(events).map(({ event: e, categories }) => {
             const [, m, d] = e.start.split("-").map(Number);
             const cls = "flex gap-4 rounded-2xl bg-card p-3 text-ink";
             const inner = (
@@ -38,8 +38,13 @@ export function FeastList({ events, locale, dict }: Props) {
                     </span>
                   </span>
                   <span className="min-w-0 py-0.5">
-                    <span className="block text-xs font-medium" style={{ color: e.category.color }}>
-                      {e.category.name}
+                    <span className="block text-xs font-medium">
+                      {categories.map((c, i) => (
+                        <span key={c.id} style={{ color: c.color }}>
+                          {i > 0 && <span className="text-muted"> · </span>}
+                          {c.name}
+                        </span>
+                      ))}
                     </span>
                     <span className="block font-serif text-base leading-snug font-semibold">{e.name}</span>
                     <span className="block text-sm text-muted">
@@ -55,7 +60,7 @@ export function FeastList({ events, locale, dict }: Props) {
                   <div className={cls}>{inner}</div>
                 ) : (
                   <Link
-                    to={`/${locale}/feasts/${e.slug}`}
+                    to={`/${locale}/feasts/${e.pageSlug}`}
                     className={`${cls} ring-[var(--accent)] transition-shadow hover:ring-2`}
                   >
                     {inner}

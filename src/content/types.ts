@@ -61,6 +61,8 @@ export interface MonthTheme {
  */
 export interface Feast {
   slug: string;
+  /** Open the page of this other feast instead (for entries that repeat a feast in another category). */
+  pageOf?: string;
   categoryId: string;
   name: Localized;
   /** 1–2 sentences, shown in the day popup on the calendar. */

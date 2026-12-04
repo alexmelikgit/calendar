@@ -71,25 +71,56 @@ interface CellProps {
 
 function DayCell({ day, col, lastRow, events, isToday, isFlashing, label, onSelect }: CellProps) {
   const hasEvents = events.length > 0;
-  const colors = [...new Set(events.map((e) => e.category.color))];
+  // Phones: single-day feasts get a ring around the number (filled for the
+  // great Tabernacle feasts); multi-day periods such as fasts get a thin band.
+  const singles = events.filter((e) => e.start === e.end);
+  const periods = events.filter((e) => e.start !== e.end);
+  const ring = singles[0];
+  const moreColors = [...new Set(singles.slice(1).map((e) => e.category.color))].slice(0, 2);
 
   const content = (
     <>
       <span
+        style={ring ? ({ "--ring": ring.category.color } as React.CSSProperties) : undefined}
         className={`flex size-7 items-center justify-center rounded-full text-sm md:size-6 md:text-xs ${
           isToday ? "bg-[var(--accent)] font-semibold text-white" : ""
-        } ${!day.inMonth ? "text-muted/60" : col >= 5 && !isToday ? "text-[var(--accent)]" : ""}`}
+        } ${!day.inMonth ? "text-muted/60" : col >= 5 && !isToday ? "text-[var(--accent)]" : ""} ${
+          ring ? "max-md:border-2 max-md:border-[var(--ring)]" : ""
+        } ${
+          ring?.category.id === "tabernacle" && !isToday
+            ? "max-md:bg-[var(--ring)] max-md:font-semibold max-md:text-white"
+            : ""
+        } ${ring && !day.inMonth ? "max-md:opacity-50" : ""}`}
       >
         {day.day}
       </span>
 
-      {/* Phones: colored dots, one per feast type */}
-      {hasEvents && (
+      {/* Phones: small dots only when a day has more than one single-day feast */}
+      {moreColors.length > 0 && (
         <span className={`mt-0.5 flex gap-0.5 md:hidden ${!day.inMonth ? "opacity-40" : ""}`}>
-          {colors.slice(0, 3).map((c) => (
+          {moreColors.map((c) => (
             <span key={c} className="size-1.5 rounded-full" style={{ background: c }} />
           ))}
-          {colors.length > 3 && <span className="text-[9px] leading-none text-muted">+</span>}
+        </span>
+      )}
+
+      {/* Phones: one thin band per period (fasts); it joins across the days */}
+      {periods.length > 0 && (
+        <span
+          className={`pointer-events-none absolute inset-x-0 bottom-1 flex flex-col gap-0.5 md:hidden ${
+            !day.inMonth ? "opacity-40" : ""
+          }`}
+          aria-hidden
+        >
+          {periods.slice(0, 2).map((e) => (
+            <span
+              key={e.id}
+              className={`block h-1 ${e.start === day.date ? "ml-1.5 rounded-l-full" : ""} ${
+                e.end === day.date ? "mr-1.5 rounded-r-full" : ""
+              }`}
+              style={{ background: e.category.color }}
+            />
+          ))}
         </span>
       )}
 
@@ -120,7 +151,7 @@ function DayCell({ day, col, lastRow, events, isToday, isFlashing, label, onSele
     </>
   );
 
-  const base = `flex min-h-14 flex-col items-center px-1.5 py-1.5 md:min-h-28 md:items-start ${
+  const base = `relative flex min-h-14 flex-col items-center px-1.5 py-1.5 md:min-h-28 md:items-start ${
     col < 6 ? "border-r border-line" : ""
   } ${lastRow ? "" : "border-b border-line"} ${!day.inMonth ? "bg-card-sunk" : ""} ${
     isFlashing ? "day-flash" : ""

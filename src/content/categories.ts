@@ -3,6 +3,11 @@ import type { FeastCategory } from "./types";
 /** Colors are taken from the illustrations' palette. */
 export const categories: FeastCategory[] = [
   {
+    id: "folk",
+    name: { hy: "Ժողովրդական տոներ", en: "Folk traditions" },
+    color: "#8A6418", // walnut / ochre
+  },
+  {
     id: "tabernacle",
     name: { hy: "Տաղավար տոներ", en: "Great feasts" },
     color: "#9E2333", // pomegranate red
@@ -21,11 +26,6 @@ export const categories: FeastCategory[] = [
     id: "memorial",
     name: { hy: "Մեռելոց", en: "Remembrance days" },
     color: "#5C6A35", // olive
-  },
-  {
-    id: "folk",
-    name: { hy: "Ժողովրդական տոներ", en: "Folk traditions" },
-    color: "#8A6418", // walnut / ochre
   },
   {
     id: "national",

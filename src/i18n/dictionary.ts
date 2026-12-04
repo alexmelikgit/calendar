@@ -1,4 +1,4 @@
-import type { Locale } from "@/content/types";
+  import type { Locale } from "@/content/types";
 
 /** Interface text (buttons, labels…). Feast content lives in src/content. */
 const dictionaries = {
